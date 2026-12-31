@@ -11,7 +11,7 @@ const trackTabClick = ({ title, url, isMobile }) => {
     target_url: url ?? "in-page-click",
     parent_page_title: pageTitle,
     page_url: pageUrl,
-    view: isMobile ? "mobile" : "desktop",
+    device: isMobile ? "mobile" : "desktop",
   })
 }
 export default trackTabClick

@@ -96,7 +96,7 @@ const MenuPopupState = (data) => {
                 sendCustomEvent("nav_bar_click", {
                   target_label: "HEAL Data Ecosystem",
                   target_url: "/about",
-                  nav_menu_type: "desktop",
+                  device: "desktop",
                 })
               }}
             >
@@ -114,7 +114,7 @@ const MenuPopupState = (data) => {
                 sendCustomEvent("nav_bar_click", {
                   target_label: "Collective Board",
                   target_url: "/collective",
-                  nav_menu_type: "desktop",
+                  device: "desktop",
                 })
               }}
             >
@@ -185,7 +185,7 @@ const Navbar = ({ navbar, pageContext }) => {
                       sendCustomEvent("nav_bar_click", {
                         target_label: navLink.text,
                         target_url: navLink.url,
-                        nav_menu_type: "desktop",
+                        device: "desktop",
                       })
                     }
                   >
@@ -332,7 +332,7 @@ const Navbar = ({ navbar, pageContext }) => {
                           sendCustomEvent("nav_bar_click", {
                             target_label: "HEAL Data Ecosystem",
                             target_url: "/about",
-                            nav_menu_type: "mobile",
+                            device: "mobile",
                           })
                         }
                       >
@@ -347,7 +347,7 @@ const Navbar = ({ navbar, pageContext }) => {
                           sendCustomEvent("nav_bar_click", {
                             target_label: "Collective Board",
                             target_url: "/collective",
-                            nav_menu_type: "mobile",
+                            device: "mobile",
                           })
                         }
                       >
@@ -370,7 +370,7 @@ const Navbar = ({ navbar, pageContext }) => {
                     sendCustomEvent("nav_bar_click", {
                       target_label: navLink.text,
                       target_url: navLink.url,
-                      nav_menu_type: "mobile",
+                      device: "mobile",
                     })
                   }
                 >
