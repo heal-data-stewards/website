@@ -30,7 +30,7 @@ export default function RoadMap({ data }) {
 
   const handleSelect = (i) => {
     sendCustomEvent("checklist_roadmap_interaction", {
-      interaction_type: "step_select",
+      action: "step_select",
       step_title: data.steps[i].title,
       step_label: data.steps[i].stepID,
     })
@@ -124,8 +124,8 @@ export default function RoadMap({ data }) {
                   sendCustomEvent("checklist_roadmap_link_click", {
                     step_title: step.title,
                     step_label: step.stepID,
-                    link_text: anchor.innerText,
-                    link_url: anchor.href,
+                    target_label: anchor.innerText,
+                    target_url: anchor.href,
                   })
                 }}
               >
@@ -140,7 +140,7 @@ export default function RoadMap({ data }) {
                       variant="contained"
                       onClick={() => {
                         sendCustomEvent("checklist_roadmap_interaction", {
-                          interaction_type: "step_continue",
+                          action: "step_continue",
                           step_title: step.title,
                           step_label: step.stepID ?? index + 1,
                         })
@@ -162,7 +162,7 @@ export default function RoadMap({ data }) {
                         disabled={index === 0}
                         onClick={() => {
                           sendCustomEvent("checklist_roadmap_interaction", {
-                            interaction_type: "step_back",
+                            action: "step_back",
                             step_title: step.title,
                             step_label: step.stepID ?? index + 1,
                           })
@@ -184,7 +184,7 @@ export default function RoadMap({ data }) {
             <Button
               onClick={() => {
                 sendCustomEvent("checklist_roadmap_interaction", {
-                  interaction_type: "step_reset",
+                  action: "step_reset",
                   step_label: activeStep + 1,
                 })
                 handleReset()

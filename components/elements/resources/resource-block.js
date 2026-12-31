@@ -94,15 +94,15 @@ export function ResourceBlock({ data }) {
         hasTooltip={hasTooltip}
         onMouseDown={() =>
           sendCustomEvent("resource_box_click", {
-            resource_title: data.title,
-            resource_url: data.url || "",
+            target_label: data.title,
+            target_url: data.url || "",
           })
         }
         onKeyDown={(e) => {
           if (e.key === "Enter" || e.key === " ") {
             sendCustomEvent("resource_box_click", {
-              resource_title: data.title,
-              resource_url: data.url || "",
+              target_label: data.title,
+              target_url: data.url || "",
             })
           }
         }}

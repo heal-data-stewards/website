@@ -21,9 +21,9 @@ export default function DataSharingStatus({ data }) {
   const handleTextFieldBlur = () => {
     if (value.trim()) {
       sendCustomEvent("checklist_study_tracker_tool_interaction", {
-        interaction_type: "search_info_entered",
+        action: "search_info_entered",
         parent_page_title: document.title,
-        parent_page_url: window.location.href,
+        page_url: window.location.href,
       })
     }
   }
@@ -34,10 +34,10 @@ export default function DataSharingStatus({ data }) {
       setIsInvalidInput(true)
     } else {
       sendCustomEvent("checklist_study_tracker_tool_interaction", {
-        interaction_type: "check_status_click",
+        action: "check_status_click",
         search_value: value,
         parent_page_title: document.title,
-        parent_page_url: window.location.href,
+        page_url: window.location.href,
       })
     }
   }

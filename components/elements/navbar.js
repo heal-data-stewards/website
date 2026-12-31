@@ -94,8 +94,8 @@ const MenuPopupState = (data) => {
               onClick={() => {
                 popupState.close()
                 sendCustomEvent("nav_bar_click", {
-                  nav_link_title: "HEAL Data Ecosystem",
-                  nav_link_url: "/about",
+                  target_label: "HEAL Data Ecosystem",
+                  target_url: "/about",
                   nav_menu_type: "desktop",
                 })
               }}
@@ -112,8 +112,8 @@ const MenuPopupState = (data) => {
               onClick={() => {
                 popupState.close()
                 sendCustomEvent("nav_bar_click", {
-                  nav_link_title: "Collective Board",
-                  nav_link_url: "/collective",
+                  target_label: "Collective Board",
+                  target_url: "/collective",
                   nav_menu_type: "desktop",
                 })
               }}
@@ -183,8 +183,8 @@ const Navbar = ({ navbar, pageContext }) => {
                     locale={router.locale}
                     onClick={() =>
                       sendCustomEvent("nav_bar_click", {
-                        nav_link_title: navLink.text,
-                        nav_link_url: navLink.url,
+                        target_label: navLink.text,
+                        target_url: navLink.url,
                         nav_menu_type: "desktop",
                       })
                     }
@@ -234,8 +234,8 @@ const Navbar = ({ navbar, pageContext }) => {
               onClick={() => {
                 sendCustomEvent("site_search_icon_toggled", {
                   search_location: "mobile_nav",
-                  toggle_state: mobileSearchOpen ? "close" : "open",
-                  page_path: window.location.pathname,
+                  action: mobileSearchOpen ? "close" : "open",
+                  page_url: window.location.href,
                 })
                 setMobileSearchOpen((p) => !p)
                 setMobileMenuIsShown(false)
@@ -330,8 +330,8 @@ const Navbar = ({ navbar, pageContext }) => {
                         locale={router.locale}
                         onClick={() =>
                           sendCustomEvent("nav_bar_click", {
-                            nav_link_title: "HEAL Data Ecosystem",
-                            nav_link_url: "/about",
+                            target_label: "HEAL Data Ecosystem",
+                            target_url: "/about",
                             nav_menu_type: "mobile",
                           })
                         }
@@ -345,8 +345,8 @@ const Navbar = ({ navbar, pageContext }) => {
                         locale={router.locale}
                         onClick={() =>
                           sendCustomEvent("nav_bar_click", {
-                            nav_link_title: "Collective Board",
-                            nav_link_url: "/collective",
+                            target_label: "Collective Board",
+                            target_url: "/collective",
                             nav_menu_type: "mobile",
                           })
                         }
@@ -368,8 +368,8 @@ const Navbar = ({ navbar, pageContext }) => {
                   locale={router.locale}
                   onClick={() =>
                     sendCustomEvent("nav_bar_click", {
-                      nav_link_title: navLink.text,
-                      nav_link_url: navLink.url,
+                      target_label: navLink.text,
+                      target_url: navLink.url,
                       nav_menu_type: "mobile",
                     })
                   }

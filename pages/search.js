@@ -82,9 +82,9 @@ function SearchResultsContent() {
     sendCustomEvent("site_search_submitted", {
       search_term: trimmedQuery,
       search_location: "search_page",
-      submission_method: submitMethodRef.current,
+      action: submitMethodRef.current,
       include_events: includeEvents ? "on" : "off",
-      page_path: window.location.pathname,
+      page_url: window.location.href,
     })
 
     refine(inputValue)
@@ -96,7 +96,7 @@ function SearchResultsContent() {
     sendCustomEvent("site_search_cleared", {
       search_location: "search_page",
       search_term: inputValue || query,
-      page_path: window.location.pathname,
+      page_url: window.location.href,
     })
 
     setInputValue("")
@@ -109,9 +109,9 @@ function SearchResultsContent() {
     setIncludeEvents(checked)
     sendCustomEvent("site_search_events_toggled", {
       search_location: "search_page",
-      toggle_state: checked ? "on" : "off",
+      action: checked ? "on" : "off",
       search_term: query || inputValue.trim(),
-      page_path: window.location.pathname,
+      page_url: window.location.href,
     })
     // Result set changes, so reset pagination to page 1.
     setParam("events", checked ? EVENTS_PARAM_VALUE : null)
@@ -122,10 +122,10 @@ function SearchResultsContent() {
   const handleResultInteraction = ({ linkUrl, linkText, resultIndex }) => {
     sendCustomEvent("site_search_result_clicked", {
       search_term: query,
-      link_url: linkUrl,
-      link_text: linkText,
+      target_url: linkUrl,
+      target_label: linkText,
       result_index: resultIndex,
-      page_path: window.location.pathname,
+      page_url: window.location.href,
     })
   }
 
