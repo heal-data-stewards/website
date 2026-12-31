@@ -20,8 +20,8 @@ export const CloudsGroup = ({ text, href, buttonText }) => {
           endIcon={<ArrowForward />}
           onClick={() => {
             sendCustomEvent("checklist_cloud_click", {
-              link_url: href,
-              parent_page_url: window.location.href,
+              target_url: href,
+              page_url: window.location.href,
             })
           }}
         >

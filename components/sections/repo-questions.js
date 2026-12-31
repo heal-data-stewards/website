@@ -40,20 +40,20 @@ const RepoQuestions = ({ data }) => {
   React.useEffect(() => {
     sendCustomEvent("repo_selection_tool_start", {
       start_reason: "page_load",
-      parent_page_url: window.location.href,
+      page_url: window.location.href,
     })
   }, [])
 
   const handleClickStartOver = React.useCallback(() => {
     sendCustomEvent("repo_selection_tool_interaction", {
-      interaction_type: "start_over",
+      action: "start_over",
       question_id:
         QUESTION_LABELS[data.repo_question[questionToShow - 1]?.id] ??
         data.repo_question[questionToShow - 1]?.id,
     })
     sendCustomEvent("repo_selection_tool_start", {
       start_reason: "start_over",
-      parent_page_url: window.location.href,
+      page_url: window.location.href,
     })
     setQuestionToShow(1)
     setOptionalInformation(false)
@@ -64,7 +64,7 @@ const RepoQuestions = ({ data }) => {
 
   const handleClickBack = React.useCallback(() => {
     sendCustomEvent("repo_selection_tool_interaction", {
-      interaction_type: "back_click",
+      action: "back_click",
       question_id:
         QUESTION_LABELS[data.repo_question[questionToShow - 1]?.id] ??
         data.repo_question[questionToShow - 1]?.id,
@@ -91,7 +91,7 @@ const RepoQuestions = ({ data }) => {
   const handleChange = (event, question, selectedOption) => {
     if (selectedOption != null) {
       sendCustomEvent("repo_selection_tool_interaction", {
-        interaction_type: "radio_selected",
+        action: "radio_selected",
         question_id: QUESTION_LABELS[question?.id] ?? question?.id,
         answer: selectedOption?.option_label,
       })
@@ -114,7 +114,7 @@ const RepoQuestions = ({ data }) => {
   const handleCheckboxChange = (option, checked, question) => {
     if (checked) {
       sendCustomEvent("repo_selection_tool_interaction", {
-        interaction_type: "multiselect_checkbox_selected",
+        action: "multiselect_checkbox_selected",
         question_id: QUESTION_LABELS[question?.id] ?? question?.id,
         answer: option.option_label,
       })
@@ -203,8 +203,7 @@ const RepoQuestions = ({ data }) => {
                       variant="outlined"
                       onClick={() => {
                         sendCustomEvent("repo_selection_tool_interaction", {
-                          interaction_type:
-                            "multiselect_none_of_above_selected",
+                          action: "multiselect_none_of_above_selected",
                           question_id: QUESTION_LABELS[q.id] ?? q.id,
                         })
                         handleChange({ target: { value: "next" } }, q, null)
@@ -220,9 +219,9 @@ const RepoQuestions = ({ data }) => {
                         const anchor = e.target.closest("a")
                         if (!anchor) return
                         sendCustomEvent("repo_selection_tool_interaction", {
-                          interaction_type: "result_link_click",
-                          link_url: anchor.href,
-                          link_text: anchor.innerText,
+                          action: "result_link_click",
+                          target_url: anchor.href,
+                          target_label: anchor.innerText,
                           question_id: QUESTION_LABELS[q.id] ?? q.id,
                         })
                       }}
@@ -308,9 +307,9 @@ const RepoQuestions = ({ data }) => {
                     const anchor = e.target.closest("a")
                     if (!anchor) return
                     sendCustomEvent("repo_selection_tool_interaction", {
-                      interaction_type: "result_link_click",
-                      link_url: anchor.href,
-                      link_text: anchor.innerText,
+                      action: "result_link_click",
+                      target_url: anchor.href,
+                      target_label: anchor.innerText,
                       question_id: QUESTION_LABELS[q.id] ?? q.id,
                     })
                   }}
@@ -341,8 +340,8 @@ const RepoQuestions = ({ data }) => {
                     sendCustomEvent(
                       "repo_selection_tool_next_steps_box_link_click",
                       {
-                        link_url: anchor.href,
-                        link_text: anchor.innerText,
+                        target_url: anchor.href,
+                        target_label: anchor.innerText,
                         question_id: QUESTION_LABELS[q.id] ?? q.id,
                       }
                     )

@@ -28,17 +28,17 @@ export function SearchCombobox() {
     sendCustomEvent("site_search_submitted", {
       search_term: searchTerm,
       search_location: "desktop_nav",
-      submission_method: submissionMethod,
+      action: submissionMethod,
       include_events: includeEvents ? "on" : "off",
-      page_path: window.location.pathname,
+      page_url: window.location.href,
     })
   }
 
   const handleExpand = () => {
     sendCustomEvent("site_search_icon_toggled", {
       search_location: "desktop_nav",
-      toggle_state: "open",
-      page_path: window.location.pathname,
+      action: "open",
+      page_url: window.location.href,
     })
     setIsExpanded(true)
     requestAnimationFrame(() => inputRef.current?.focus())
@@ -70,19 +70,19 @@ export function SearchCombobox() {
     setIncludeEvents(checked)
     sendCustomEvent("site_search_events_toggled", {
       search_location: "desktop_nav",
-      toggle_state: checked ? "on" : "off",
+      action: checked ? "on" : "off",
       search_term: query.trim(),
-      page_path: window.location.pathname,
+      page_url: window.location.href,
     })
   }
 
   const handleResultInteraction = ({ linkUrl, linkText, resultIndex }) => {
     sendCustomEvent("site_search_result_clicked", {
       search_term: query,
-      link_url: linkUrl,
-      link_text: linkText,
+      target_url: linkUrl,
+      target_label: linkText,
       result_index: resultIndex,
-      page_path: window.location.pathname,
+      page_url: window.location.href,
     })
   }
 
