@@ -31,9 +31,9 @@ const columns = [
           const anchor = e.target.closest("a")
           if (!anchor) return
           sendCustomEvent("repo_selection_table_interaction", {
-            interaction_type: "repository_name_link_click",
+            action: "repository_name_link_click",
             repository_name: getRepoName(row.Repository),
-            link_url: anchor.href,
+            target_url: anchor.href,
           })
         }}
       >
@@ -106,9 +106,9 @@ const columns = [
           const anchor = e.target.closest("a")
           if (!anchor) return
           sendCustomEvent("repo_selection_table_interaction", {
-            interaction_type: getLinkInteractionType(anchor.innerText),
+            action: getLinkInteractionType(anchor.innerText),
             repository_name: getRepoName(row.Repository),
-            link_url: anchor.href,
+            target_url: anchor.href,
           })
         }}
       >

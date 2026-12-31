@@ -14,7 +14,7 @@ export function trackCdeDownloadClick({
     entity_label: cde.name,
 
     file_name: file?.filename ?? cde?.name ?? "unknown_file",
-    file_url: file?.url ?? cde?.action ?? "unknown_url",
+    target_url: file?.url ?? cde?.action ?? "unknown_url",
 
     panel_location: `${panelLocation} panel`,
     ui_surface: uiSurface,

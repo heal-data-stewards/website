@@ -106,10 +106,10 @@ const columns = [
               const anchor = e.target.closest("a")
               if (!anchor) return
               sendCustomEvent("checklist_study_tracker_results", {
-                interaction_type: "link_click",
+                action: "link_click",
                 step_title: row.original.step,
-                link_text: anchor.innerText,
-                link_url: anchor.href,
+                target_label: anchor.innerText,
+                target_url: anchor.href,
               })
             }}
           >
@@ -125,10 +125,10 @@ const columns = [
               const anchor = e.target.closest("a")
               if (!anchor) return
               sendCustomEvent("checklist_study_tracker_results", {
-                interaction_type: "link_click",
+                action: "link_click",
                 step_title: row.original.step,
-                link_text: anchor.innerText,
-                link_url: anchor.href,
+                target_label: anchor.innerText,
+                target_url: anchor.href,
               })
             }}
           >
@@ -362,10 +362,10 @@ export default function AppSearch({ data }) {
   const handleTextFieldBlur = () => {
     if (value.trim()) {
       sendCustomEvent("checklist_study_tracker_tool_interaction", {
-        interaction_type: "search_info_entered",
+        action: "search_info_entered",
         location: "results_page",
         parent_page_title: document.title,
-        parent_page_url: window.location.href,
+        page_url: window.location.href,
       })
     }
   }
@@ -374,13 +374,13 @@ export default function AppSearch({ data }) {
     if (!selectedStudy || typeof document === "undefined") return
 
     sendCustomEvent("checklist_study_tracker_results", {
-      interaction_type: "link_click",
+      action: "link_click",
       step_title: "Study Title",
-      link_text: selectedStudy.study_name,
-      link_url: `https://healdata.org/portal/discovery/${selectedHdpId}`,
+      target_label: selectedStudy.study_name,
+      target_url: `https://healdata.org/portal/discovery/${selectedHdpId}`,
       location: "results_page",
       parent_page_title: document.title,
-      parent_page_url: window.location.href,
+      page_url: window.location.href,
     })
   }
 
@@ -627,13 +627,13 @@ export default function AppSearch({ data }) {
               const tr = td?.closest("tr")
               const stepTitle = tr?.querySelector("td:first-child")?.innerText
               sendCustomEvent("checklist_study_tracker_results", {
-                interaction_type: "link_click",
+                action: "link_click",
                 step_title: stepTitle,
-                link_text: anchor.innerText,
-                link_url: anchor.href,
+                target_label: anchor.innerText,
+                target_url: anchor.href,
                 location: "results_page",
                 parent_page_title: document.title,
-                parent_page_url: window.location.href,
+                page_url: window.location.href,
               })
             }}
           >

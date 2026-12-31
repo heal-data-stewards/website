@@ -10,7 +10,7 @@ function stringify(value) {
 }
 
 export function buildCollectionAnalyticsParams(collection) {
-  const params = Object.entries(COLLECTION_ENTITY_KEYS).reduce(
+  const collectionParams = Object.entries(COLLECTION_ENTITY_KEYS).reduce(
     (params, [entityKey, singularEntityKey]) => {
       const entityAnalytics = collection[entityKey]
 
@@ -35,26 +35,23 @@ export function buildCollectionAnalyticsParams(collection) {
   )
 
   return {
-    ...params,
+    ...collectionParams,
     collection_snapshot: stringify(collectionSnapshot),
   }
 }
 
 export function buildDownloadedCollectionAnalyticsParams(collection) {
-  const params = Object.entries(COLLECTION_ENTITY_KEYS).reduce(
+  const collectionParams = Object.entries(COLLECTION_ENTITY_KEYS).reduce(
     (params, [entityKey, singularEntityKey]) => {
       const entityAnalytics = collection[entityKey]
 
       return {
         ...params,
-        [`downloaded_collection_${singularEntityKey}_ids`]: stringify(
-          entityAnalytics.ids
-        ),
-        [`downloaded_collection_${singularEntityKey}_labels`]: stringify(
+        [`collection_${singularEntityKey}_ids`]: stringify(entityAnalytics.ids),
+        [`collection_${singularEntityKey}_labels`]: stringify(
           entityAnalytics.labels
         ),
-        [`downloaded_collection_${singularEntityKey}_count`]:
-          entityAnalytics.count,
+        [`collection_${singularEntityKey}_count`]: entityAnalytics.count,
       }
     },
     {}
@@ -69,7 +66,22 @@ export function buildDownloadedCollectionAnalyticsParams(collection) {
   )
 
   return {
-    ...params,
-    downloaded_collection_snapshot: stringify(collectionSnapshot),
+    ...collectionParams,
+    collection_snapshot: stringify(collectionSnapshot),
+  }
+}
+
+export function buildCsvCollectionAnalyticsParams({
+  category,
+  ids,
+  labels,
+  count,
+}) {
+  const singularCategory = COLLECTION_ENTITY_KEYS[category] || category
+
+  return {
+    [`collection_${singularCategory}_count`]: count,
+    [`collection_${singularCategory}_ids`]: stringify(ids),
+    [`collection_${singularCategory}_labels`]: stringify(labels),
   }
 }
